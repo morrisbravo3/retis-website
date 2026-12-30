@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/assets/site.webmanifest">
+<meta name="robots" content="index, follow">
+<!-- Google Search Console: replace with real verification meta tag once property is created -->
+<title>Gemini Code Theft: What Google's Breach Means for AI Security | RETIS Systems</title>
+<meta name="description" content="Attackers took Gemini code through a flaw involving an employee credential. What it means for identity, cloud and AI security in Kenya and Africa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://www.retistech.com/insights/cloud-security/gemini-code-theft-ai-security-lessons/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RETIS Systems">
+<meta property="og:title" content="Gemini Code Theft: What Google's Breach Means for AI Security | RETIS Systems">
+<meta property="og:description" content="Attackers took Gemini code through a flaw involving an employee credential. What it means for identity, cloud and AI security in Kenya and Africa.">
+<meta property="og:url" content="https://www.retistech.com/insights/cloud-security/gemini-code-theft-ai-security-lessons/">
+<meta property="og:image" content="https://www.retistech.com/assets/insights/gemini-code-theft-ai-security-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_KE">
+<meta name="twitter:title" content="Gemini Code Theft: What Google's Breach Means for AI Security | RETIS Systems">
+<meta name="twitter:description" content="Attackers took Gemini code through a flaw involving an employee credential. What it means for identity, cloud and AI security in Kenya and Africa.">
+<meta name="twitter:image" content="https://www.retistech.com/assets/insights/gemini-code-theft-ai-security-share.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "One Employee Credential, Two Gemini Models: What Google's Code Theft Means for Every Organisation",
+  "description": "Attackers took Gemini code through a flaw involving an employee credential. What it means for identity, cloud and AI security in Kenya and Africa.",
+  "author": {"@type":"Person","name":"Morris Mureti","jobTitle":"Founder & CEO, RETIS Systems","url":"https://www.retistech.com/about/leadership/","image":"https://www.retistech.com/assets/morris-mureti-headshot.jpg","award":"Cybershujaa Award, in partnership with Serianu, USIU-Africa and the Kenya Bankers Association","alumniOf":{"@type":"EducationalOrganization","name":"University of Washington"}},
+  "image": "https://www.retistech.com/assets/insights/gemini-code-theft-ai-security-share.jpg",
+  "publisher": {"@type":"Organization","name":"RETIS Systems","url":"https://www.retistech.com/"},
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "url": "https://www.retistech.com/insights/cloud-security/gemini-code-theft-ai-security-lessons/"
+}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://www.retistech.com/"},
+    {"@type":"ListItem","position":2,"name":"Insights","item":"https://www.retistech.com/insights/"},
+    {"@type":"ListItem","position":3,"name":"Cloud Security","item":"https://www.retistech.com/insights/cloud-security/"},
+    {"@type":"ListItem","position":4,"name":"One Employee Credential, Two Gemini Models: What Google's Code Theft Means for Every Organisation","item":"https://www.retistech.com/insights/cloud-security/gemini-code-theft-ai-security-lessons/"}
+]}
+</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "RETIS Systems",
+  "alternateName": "RETIS SYSTEMS",
+  "url": "https://www.retistech.com/",
+  "logo": "https://www.retistech.com/assets/retis-logo.jpg",
+  "description": "RETIS Systems provides cybersecurity risk assessment, security testing, security-by-design software development, digital marketing and cybersecurity training for organisations across Kenya and East Africa.",
+  "telephone": ["+254704293812", "+254101211398"],
+  "email": "info@retistech.com",
+  "address": {"@type":"PostalAddress","streetAddress":"5th Avenue Office Suites, 4th Floor, Suite 4-15, off Ngong Road","addressLocality":"Nairobi","addressCountry":"KE"},
+  "sameAs": [],
+  "founder": {"@type":"Person","name":"Morris Mureti","jobTitle":"Founder & CEO","url":"https://www.retistech.com/about/leadership/"}
+}
+</script>
+
+<style>
+:root{
+  --retis-obsidian:#0A0D16; --retis-navy:#142452; --retis-navy-light:#22336E;
+  --retis-gold:#E3A83B; --retis-purple:#5B2E8C; --retis-cloud:#F6F7FA;
+  --retis-ink:#1A1F2E; --retis-slate:#5C6B85; --retis-border:#E3E7EF; --risk-mod:#C98A2E;
+  --font-display:'IBM Plex Sans',-apple-system,Segoe UI,sans-serif;
+  --font-body:'IBM Plex Sans',-apple-system,Segoe UI,sans-serif;
+  --font-mono:'IBM Plex Mono','SFMono-Regular',Consolas,monospace;
+  --radius-s:4px; --radius-m:8px; --max:1280px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation-duration:.001ms!important; transition-duration:.001ms!important;} }
+body{margin:0; font-family:var(--font-body); color:var(--retis-ink); background:var(--retis-cloud); line-height:1.6; -webkit-font-smoothing:antialiased; padding-bottom:64px;}
+@media (min-width:1024px){ body{padding-bottom:0;} }
+h1,h2,h3,h4{font-family:var(--font-display); margin:0; font-weight:600; letter-spacing:-0.01em;}
+p{margin:0;} a{color:inherit; text-decoration:none;} img{max-width:100%; display:block;}
+ul{margin:0; padding:0; list-style:none;} button{font-family:inherit; cursor:pointer;}
+label{font-size:.85rem; font-weight:600; color:var(--retis-navy); display:block; margin-bottom:6px;}
+input,select,textarea{width:100%; padding:12px 14px; border:1px solid var(--retis-border); border-radius:var(--radius-s); font-family:inherit; font-size:.95rem; background:#fff; color:var(--retis-ink);}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--retis-gold); outline-offset:1px; border-color:var(--retis-gold);}
+.skip-link{position:absolute; left:-999px; top:0; background:var(--retis-gold); color:var(--retis-obsidian); padding:12px 20px; z-index:1000; font-weight:600; border-radius:0 0 var(--radius-s) 0;}
+.skip-link:focus{left:0;}
+a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible{outline:2px solid var(--retis-gold); outline-offset:2px; border-radius:2px;}
+.wrap{max-width:var(--max); margin:0 auto; padding:0 24px;}
+@media (max-width:640px){ .wrap{padding:0 16px;} }
+.wrap-narrow{max-width:760px; margin:0 auto; padding:0 24px;}
+@media (max-width:640px){ .wrap-narrow{padding:0 16px;} }
+section{padding:88px 0;} @media (max-width:640px){ section{padding:48px 0;} }
+.eyebrow{font-family:var(--font-mono); font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--retis-gold); display:block; margin-bottom:12px;}
+.eyebrow.purple{color:var(--retis-purple);}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:14px 28px; border-radius:var(--radius-s); font-weight:600; font-size:.95rem; text-transform:uppercase; letter-spacing:.04em; border:2px solid transparent; transition:background 150ms, color 150ms, border-color 150ms;}
+.btn-primary{background:var(--retis-gold); color:var(--retis-obsidian);} .btn-primary:hover{background:#F0BA55;}
+.btn-secondary{background:transparent; border-color:currentColor; color:var(--retis-navy);} .btn-secondary:hover{background:rgba(20,36,82,.06);}
+.on-dark .btn-secondary{color:#fff;} .on-dark .btn-secondary:hover{background:rgba(255,255,255,.08);}
+.btn-block{width:100%;}
+header.site-header{position:sticky; top:0; z-index:100; background:rgba(246,247,250,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--retis-border);}
+.header-row{display:flex; align-items:center; justify-content:space-between; padding:14px 0;}
+.logo-link img{height:52px; width:auto;}
+nav.primary-nav{display:none;} @media (min-width:1024px){ nav.primary-nav{display:flex; align-items:center; gap:4px;} }
+.nav-trigger{background:none; border:none; padding:12px 14px; font-size:.95rem; font-weight:500; color:var(--retis-navy); border-radius:var(--radius-s);}
+.nav-trigger:hover{background:rgba(20,36,82,.06);}
+.header-cta{display:none;} @media (min-width:1024px){ .header-cta{display:flex; align-items:center; gap:12px;} }
+.header-cta .btn{padding:11px 20px; font-size:.82rem;}
+.mobile-toggle{display:flex; background:none; border:1px solid var(--retis-border); border-radius:var(--radius-s); padding:10px 12px;}
+@media (min-width:1024px){ .mobile-toggle{display:none;} }
+.mobile-toggle span, .mobile-toggle span::before, .mobile-toggle span::after{display:block; width:20px; height:2px; background:var(--retis-navy); position:relative;}
+.mobile-toggle span::before{content:""; position:absolute; top:-6px;} .mobile-toggle span::after{content:""; position:absolute; top:6px;}
+.mobile-drawer{position:fixed; inset:0; background:#fff; z-index:200; padding:20px; overflow-y:auto; transform:translateX(100%); transition:transform 220ms ease-out;}
+.breadcrumb{padding:16px 0; font-size:.85rem; color:var(--retis-slate); border-bottom:1px solid var(--retis-border); background:#fff;}
+.breadcrumb a{color:var(--retis-slate);} .breadcrumb a:hover{color:var(--retis-navy);}
+.breadcrumb .sep{color:var(--retis-gold); margin:0 8px;}
+.section-head{max-width:680px; margin-bottom:44px;}
+.section-head h2{font-size:1.8rem;} @media (min-width:1024px){ .section-head h2{font-size:2.3rem;} }
+.section-head p{color:var(--retis-slate); margin-top:14px; font-size:1.02rem;}
+.hero{background:radial-gradient(ellipse at 75% 15%, var(--retis-navy) 0%, var(--retis-obsidian) 60%); color:#fff; padding:72px 0 88px;}
+.hero-grid{display:grid; grid-template-columns:1fr; gap:40px; align-items:start;}
+@media (min-width:1024px){ .hero-grid{grid-template-columns:1.3fr .9fr;} }
+.hero h1{font-size:2.1rem; line-height:1.15; margin-bottom:18px;} @media (min-width:1024px){ .hero h1{font-size:3rem;} }
+.hero .lede{font-size:1.02rem; color:#C7CEE0; max-width:56ch; margin-bottom:28px;}
+.hero-ctas{display:flex; flex-wrap:wrap; gap:14px; margin-bottom:24px;}
+.segment-chips{display:flex; flex-wrap:wrap; gap:10px;}
+.segment-chip{font-family:var(--font-mono); font-size:.75rem; text-transform:uppercase; letter-spacing:.05em; padding:6px 12px; border:1px solid rgba(255,255,255,.2); border-radius:20px; color:#C7CEE0;}
+.hero-card{background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.14); border-radius:var(--radius-m); padding:28px;}
+.hero-card h3{font-size:1rem; color:#fff; margin-bottom:16px;}
+.hero-card ul li{display:flex; gap:10px; align-items:flex-start; font-size:.9rem; color:#C7CEE0; margin-bottom:10px;}
+.hero-card ul li::before{content:"✓"; color:var(--retis-gold); font-weight:700; flex-shrink:0;}
+.domain-grid{display:grid; grid-template-columns:1fr; gap:2px; background:var(--retis-border); border:1px solid var(--retis-border); border-radius:var(--radius-m); overflow:hidden;}
+@media (min-width:640px){ .domain-grid{grid-template-columns:1fr 1fr;} }
+@media (min-width:1024px){ .domain-grid{grid-template-columns:repeat(3,1fr);} }
+.domain{background:#fff; padding:24px 18px;}
+.domain .num{font-family:var(--font-mono); color:var(--retis-gold); font-size:.85rem; display:block; margin-bottom:10px;}
+.domain .label{font-weight:600; font-size:.92rem; color:var(--retis-navy); margin-bottom:6px;}
+.domain .desc{font-size:.82rem; color:var(--retis-slate); line-height:1.5;}
+.deliverables{background:#fff;}
+.deliv-grid{display:grid; grid-template-columns:1fr; gap:24px;} @media (min-width:768px){ .deliv-grid{grid-template-columns:repeat(3,1fr);} }
+.deliv-card{border:1px solid var(--retis-border); border-radius:var(--radius-m); padding:26px;}
+.deliv-card .mark{width:36px; height:36px; border-radius:50%; border:2px solid var(--retis-gold); display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); color:var(--retis-navy); font-weight:600; margin-bottom:14px;}
+.deliv-card h3{font-size:1.02rem; color:var(--retis-navy); margin-bottom:8px;}
+.deliv-card p{font-size:.9rem; color:var(--retis-slate);}
+.process{background:var(--retis-cloud);}
+.process-list{display:flex; flex-direction:column; gap:0;}
+.process-item{display:grid; grid-template-columns:56px 1fr; gap:20px; padding:24px 0; border-bottom:1px solid var(--retis-border);}
+.process-item:last-child{border-bottom:none;}
+.process-num{font-family:var(--font-mono); font-size:1.3rem; color:var(--retis-gold); font-weight:600;}
+.process-item h3{font-size:1.05rem; color:var(--retis-navy); margin-bottom:6px;}
+.process-item p{font-size:.92rem; color:var(--retis-slate); max-width:60ch;}
+.faq{background:#fff;}
+.faq-item{border-bottom:1px solid var(--retis-border);}
+.faq-q{width:100%; text-align:left; background:none; border:none; padding:20px 0; display:flex; justify-content:space-between; align-items:center; font-weight:600; font-size:1rem; color:var(--retis-navy);}
+.faq-q .plus{font-family:var(--font-mono); font-size:1.2rem; color:var(--retis-gold); transition:transform 150ms;}
+.faq-item.open .plus{transform:rotate(45deg);}
+.faq-a{max-height:0; overflow:hidden; transition:max-height 200ms ease-out;}
+.faq-item.open .faq-a{max-height:300px;}
+.faq-a p{padding:0 0 20px; color:var(--retis-slate); font-size:.94rem; max-width:70ch;}
+.trust{background:var(--retis-navy); color:#fff;}
+.trust-grid{display:grid; grid-template-columns:1fr; gap:28px;} @media (min-width:768px){ .trust-grid{grid-template-columns:repeat(3,1fr);} }
+.trust-item h3{font-size:1rem; margin-bottom:10px; color:var(--retis-gold);}
+.trust-item p{font-size:.9rem; color:#C7CEE0;}
+.lead-section{background:var(--retis-obsidian); color:#fff;}
+.lead-grid{display:grid; grid-template-columns:1fr; gap:40px;} @media (min-width:1024px){ .lead-grid{grid-template-columns:.9fr 1.1fr;} }
+.lead-copy h2{font-size:1.7rem; margin-bottom:16px;} @media (min-width:1024px){ .lead-copy h2{font-size:2.1rem;} }
+.lead-copy p{color:#C7CEE0; margin-bottom:22px; max-width:48ch;}
+.lead-copy .contact-alt{display:flex; flex-direction:column; gap:10px; font-size:.9rem; color:#AEB6CB;}
+.lead-copy .contact-alt a{color:var(--retis-gold);}
+.lead-form{background:#fff; border-radius:var(--radius-m); padding:32px; color:var(--retis-ink);}
+.form-grid{display:grid; grid-template-columns:1fr; gap:18px;} @media (min-width:640px){ .form-grid{grid-template-columns:1fr 1fr;} }
+.form-grid .full{grid-column:1 / -1;}
+.consent-row{display:flex; align-items:flex-start; gap:10px; font-size:.82rem; color:var(--retis-slate);}
+.consent-row input{width:auto; margin-top:3px;}
+.form-note{font-size:.78rem; color:var(--retis-slate); margin-top:16px;}
+footer{background:var(--retis-obsidian); color:#C7CEE0; padding:64px 0 32px;}
+.footer-bottom{display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; font-size:.8rem; color:#7C86A0;}
+.footer-bottom a{color:#7C86A0;} .footer-bottom a:hover{color:var(--retis-gold);}
+.footer-legal{display:flex; gap:18px; flex-wrap:wrap;}
+.footer-min{display:flex; align-items:center; gap:14px; margin-bottom:32px;}
+.footer-min img{height:44px; width:auto;}
+.mobile-cta-bar{position:fixed; bottom:0; left:0; right:0; z-index:150; background:#fff; border-top:1px solid var(--retis-border); display:grid; grid-template-columns:1fr 1fr 1.4fr; box-shadow:0 -8px 24px rgba(10,13,22,.08); transition:transform 200ms ease-out;}
+@media (min-width:1024px){ .mobile-cta-bar{display:none;} }
+.mobile-cta-bar.hide{transform:translateY(100%);}
+.mobile-cta-bar a{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:10px 4px; font-size:.68rem; font-weight:600; text-transform:uppercase; color:var(--retis-navy); border-right:1px solid var(--retis-border);}
+.mobile-cta-bar a:last-child{border-right:none; background:var(--retis-gold); color:var(--retis-obsidian);}
+.visually-hidden{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;}
+
+/* Insights hub */
+.filter-row{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:40px;}
+.filter-pill{font-family:var(--font-mono); font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; padding:8px 16px; border:1px solid var(--retis-border); border-radius:20px; background:#fff; color:var(--retis-slate);}
+.filter-pill.active{background:var(--retis-navy); color:#fff; border-color:var(--retis-navy);}
+.insights-grid{display:grid; grid-template-columns:1fr; gap:24px;} @media (min-width:768px){ .insights-grid{grid-template-columns:repeat(3,1fr);} }
+.insight-card{background:#fff; border:1px solid var(--retis-border); border-radius:var(--radius-m); padding:24px; display:flex; flex-direction:column; gap:12px;}
+.insight-card .tag{font-family:var(--font-mono); font-size:.72rem; color:var(--retis-purple); text-transform:uppercase; letter-spacing:.06em;}
+.insight-card h3{font-size:1.05rem; line-height:1.35; color:var(--retis-navy);}
+.insight-card p.snippet{font-size:.88rem; color:var(--retis-slate);}
+.insight-card .meta{font-family:var(--font-mono); font-size:.75rem; color:var(--retis-slate); margin-top:auto;}
+
+/* Article page */
+.article-head{max-width:760px; margin:0 auto 40px;}
+.article-head .tag{font-family:var(--font-mono); font-size:.78rem; color:var(--retis-purple); text-transform:uppercase; letter-spacing:.06em; display:block; margin-bottom:14px;}
+.article-head h1{font-size:2rem; margin-bottom:16px;} @media (min-width:768px){ .article-head h1{font-size:2.6rem;} }
+.article-byline{font-family:var(--font-mono); font-size:.8rem; color:var(--retis-slate); display:flex; flex-wrap:wrap; gap:16px;}
+.direct-answer{background:var(--retis-cloud); border-left:4px solid var(--retis-gold); border-radius:0 var(--radius-m) var(--radius-m) 0; padding:22px 26px; margin:0 auto 40px; max-width:760px; font-size:1.02rem; color:var(--retis-ink);}
+.article-body{max-width:760px; margin:0 auto;}
+.article-body h2{font-size:1.4rem; color:var(--retis-navy); margin:40px 0 16px;}
+.article-body p{color:var(--retis-ink); margin-bottom:16px; font-size:1rem;}
+.article-body ul{margin:0 0 20px; padding-left:0;}
+.article-body ul li{display:flex; gap:10px; align-items:flex-start; margin-bottom:10px; font-size:.98rem;}
+.article-body ul li::before{content:"—"; color:var(--retis-gold); flex-shrink:0;}
+.inline-cta{background:var(--retis-navy); color:#fff; border-radius:var(--radius-m); padding:28px 32px; margin:40px 0; text-align:center;}
+.inline-cta p{color:#C7CEE0; margin-bottom:16px;}
+.author-card{max-width:760px; margin:48px auto 0; background:#fff; border:1px solid var(--retis-border); border-radius:var(--radius-m); padding:24px; display:flex; gap:16px; align-items:flex-start;}
+.author-card .avatar{width:52px; height:52px; border-radius:50%; background:var(--retis-navy); color:#fff; display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-weight:600; flex-shrink:0;}
+.author-card h4{font-size:.95rem; color:var(--retis-navy); margin-bottom:4px;}
+.author-card p{font-size:.85rem; color:var(--retis-slate);}
+.related-wrap{max-width:900px; margin:56px auto 0;}
+
+/* Research hub */
+.report-grid{display:grid; grid-template-columns:1fr; gap:24px;} @media (min-width:768px){ .report-grid{grid-template-columns:1fr 1fr;} }
+.report-card{background:#fff; border:1px solid var(--retis-border); border-radius:var(--radius-m); padding:26px; display:flex; flex-direction:column; gap:12px;}
+.report-status{font-family:var(--font-mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; padding:4px 10px; border-radius:20px; background:var(--retis-cloud); color:var(--retis-slate); width:fit-content;}
+.report-card h3{font-size:1.05rem; color:var(--retis-navy);}
+.report-card p{font-size:.9rem; color:var(--retis-slate);}
+.index-card{background:var(--retis-obsidian); color:#fff; border-radius:var(--radius-m); padding:40px; margin-bottom:48px;}
+.index-card h2{font-size:1.6rem; margin-bottom:14px; color:#fff;}
+.index-card p{color:#C7CEE0; max-width:70ch;}
+.notify-form{display:flex; flex-wrap:wrap; gap:12px; max-width:520px; margin-top:20px;}
+.notify-form input{flex:1; min-width:200px;}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "RETIS Systems",
+  "url": "https://www.retistech.com/",
+  "inLanguage": "en-KE",
+  "publisher": {"@type":"Organization","name":"RETIS Systems","url":"https://www.retistech.com/"}
+}
+</script>
+</head>
+<body>
+<style>
+.article-head{max-width:760px; margin:0 auto 40px;}
+.article-head .tag{font-family:var(--font-mono); font-size:.78rem; color:var(--retis-purple); text-transform:uppercase; letter-spacing:.06em; display:block; margin-bottom:14px;}
+.article-head h1{font-size:2rem; margin-bottom:16px;} @media (min-width:768px){ .article-head h1{font-size:2.4rem;} }
+.article-byline{font-family:var(--font-mono); font-size:.8rem; color:var(--retis-slate); display:flex; flex-wrap:wrap; gap:16px;}
+.direct-answer{background:var(--retis-cloud); border-left:4px solid var(--retis-gold); border-radius:0 var(--radius-m) var(--radius-m) 0; padding:22px 26px; margin:0 auto 40px; max-width:760px; font-size:1.02rem; color:var(--retis-ink);}
+.article-body{max-width:760px; margin:0 auto;}
+.article-body h2{font-size:1.35rem; color:var(--retis-navy); margin:36px 0 14px;}
+.article-body p{color:var(--retis-ink); margin-bottom:16px; font-size:1rem;}
+.article-body ul{margin:0 0 20px; padding-left:0;}
+.article-body ul li{display:flex; gap:10px; align-items:flex-start; margin-bottom:10px; font-size:.98rem;}
+.article-body ul li::before{content:"—"; color:var(--retis-gold); flex-shrink:0;}
+.inline-cta{background:var(--retis-navy); color:#fff; border-radius:var(--radius-m); padding:26px 30px; margin:36px 0; text-align:center;}
+.inline-cta p{color:#C7CEE0; margin-bottom:14px;}
+.author-card{max-width:760px; margin:44px auto 0; background:#fff; border:1px solid var(--retis-border); border-radius:var(--radius-m); padding:22px; display:flex; gap:16px; align-items:flex-start;}
+.author-card h4{font-size:.95rem; color:var(--retis-navy); margin-bottom:4px;}
+.author-card p{font-size:.85rem; color:var(--retis-slate);}
+.related-wrap{max-width:900px; margin:52px auto 0;}
+.insights-grid{display:grid; grid-template-columns:1fr; gap:20px;} @media (min-width:768px){ .insights-grid{grid-template-columns:repeat(3,1fr);} }
+.insight-card{background:#fff; border:1px solid var(--retis-border); border-radius:var(--radius-m); padding:22px; display:flex; flex-direction:column; gap:10px;}
+.insight-card .tag{font-family:var(--font-mono); font-size:.72rem; color:var(--retis-purple); text-transform:uppercase; letter-spacing:.06em;}
+.insight-card h3{font-size:1rem; line-height:1.35; color:var(--retis-navy);}
+.insight-card p.snippet{font-size:.85rem; color:var(--retis-slate);}
+.article-hero{max-width:960px; margin:0 auto 40px;} .article-hero img{display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:var(--radius-m);}
+.article-body a{color:var(--retis-purple); text-decoration:underline; text-underline-offset:3px;}
+.article-body ol{margin:0 0 20px; padding-left:24px; list-style:decimal;} .article-body ol li{margin-bottom:10px; font-size:.98rem;}
+.table-scroll{overflow-x:auto; margin:0 0 24px;} .table-scroll table{width:100%; border-collapse:collapse; font-size:.92rem; background:#fff;}
+.table-scroll th,.table-scroll td{text-align:left; vertical-align:top; padding:12px 14px; border:1px solid var(--retis-border);} .table-scroll th{background:var(--retis-navy); color:#fff;}
+</style>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a href="/" class="logo-link" aria-label="RETIS Systems home"><img src="/assets/retis-logo-white.png" width="220" height="200" alt="RETIS Systems logo"></a>
+    <nav class="primary-nav" aria-label="Primary">
+      <a class="nav-trigger" href="/cybersecurity-solutions/">Cybersecurity</a>
+      <a class="nav-trigger" href="/secure-software-development/">Security by Design</a>
+      <a class="nav-trigger" href="/cybersecurity-training-kenya/">Training</a>
+      <a class="nav-trigger" href="/digital-marketing-kenya/">Digital Growth</a>
+      <a class="nav-trigger" href="/industries/">Industries</a>
+      <a class="nav-trigger" href="/insights/">Insights</a>
+      <a class="nav-trigger" href="/kenya-cyber-risk-intelligence/">Research</a>
+    </nav>
+    <div class="header-cta">
+      <a href="/contact/" class="nav-trigger" style="font-size:.85rem;">Contact</a>
+      <a href="/contact/#assessment" class="btn btn-primary">Request Assessment</a>
+    </div>
+    <button class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open menu"><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobileDrawer">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+    <span style="font-family:var(--font-mono); font-weight:600; color:var(--retis-navy);">Menu</span>
+    <button id="drawerClose" aria-label="Close menu" style="background:none; border:none; font-size:1.6rem; color:var(--retis-navy);">&times;</button>
+  </div>
+  <nav style="display:flex; flex-direction:column;">
+    <a href="/cybersecurity-solutions/" style="padding:14px 0; border-bottom:1px solid var(--retis-border); font-weight:600; color:var(--retis-navy);">Cybersecurity</a>
+    <a href="/security-gap-assessment/" style="padding:14px 0; border-bottom:1px solid var(--retis-border); font-weight:600; color:var(--retis-navy);">Security Gap Assessment</a>
+    <a href="/finsec-360/" style="padding:14px 0; border-bottom:1px solid var(--retis-border); font-weight:600; color:var(--retis-navy);">FINSEC 360™</a>
+    <a href="/cyberguard/" style="padding:14px 0; border-bottom:1px solid var(--retis-border); font-weight:600; color:var(--retis-navy);">CyberGuard™</a>
+    <a href="/insights/" style="padding:14px 0; border-bottom:1px solid var(--retis-border); font-weight:600; color:var(--retis-navy);">Insights</a>
+    <a href="/kenya-cyber-risk-intelligence/" style="padding:14px 0; border-bottom:1px solid var(--retis-border); font-weight:600; color:var(--retis-navy);">Research</a>
+  </nav>
+  <div style="margin-top:20px;"><a href="/contact/#assessment" class="btn btn-primary btn-block">Request Assessment</a></div>
+</div>
+<nav class="breadcrumb" aria-label="Breadcrumb"><div class="wrap"><a href="/">Home</a><span class="sep">/</span><a href="/insights/">Insights</a><span class="sep">/</span><a href="/insights/#cloud-security">Cloud Security</a><span class="sep">/</span><span style="color:var(--retis-navy); font-weight:600;">Gemini code theft: what it means for AI security</span></div></nav>
+
+<main id="main">
+  <section style="padding-bottom:0;">
+    <div class="wrap">
+      <div class="article-head">
+        <span class="tag">Cloud Security</span>
+        <h1>One Employee Credential, Two Gemini Models: What Google's Code Theft Means for Every Organisation</h1>
+        <p style="font-size:1.1rem; color:var(--retis-slate); max-width:760px; margin:14px 0 18px;">If a vulnerability involving an employee credential can expose proprietary AI code, every organisation must reconsider how it protects identities, cloud environments, software assets and artificial intelligence infrastructure.</p>
+        <div class="article-byline">
+          <span>Independent analysis by Morris Mureti, Founder &amp; CEO</span>
+          <span>Published Dec 30, 2026</span>
+        </div>
+      </div>
+      <figure class="article-hero" style="max-width:560px;"><img src="/assets/insights/gemini-code-theft-ai-security-hero.jpg" width="1200" height="1200" style="aspect-ratio:1/1;" alt="A glowing blue brain inside a golden shield and padlock, surrounded by servers, a cloud, a database and a laptop, representing the protection of AI systems"></figure>
+      <div class="article-body">
+        <p>Artificial intelligence is now part of how banks, hospitals, schools, governments and small businesses work. As reliance on it grows, so does the value of the technology behind it.</p>
+        <p>Google's recent disclosure shows what that means in practice. An attacker got into a standalone cloud testing environment that hosted Gemini models and obtained copies of code from versions of two of them, Gemini 4 Hydrogen and Gemini 4 Carbon. The intrusion took place on 24 and 25 December 2026. Google says the attacker exploited a vulnerability involving an employee credential.</p>
+        <p>Google also reports no signs of model tampering, insider involvement, or unauthorised access to customer, user or training data. It has blocked the attacker's access and is working with law enforcement.</p>
+        <p>If a company building some of the most advanced AI in the world can be breached, the sensible question for everyone else is how well they would hold up.</p>
+        <h2>What is confirmed, and what is not</h2>
+        <p>Details are still limited, so it helps to separate the facts from the guesses.</p>
+        <div class="table-scroll"><table><thead><tr><th scope="col">Google has said</th><th scope="col">Google has not established publicly</th></tr></thead><tbody><tr><td>An attacker entered a standalone cloud testing environment hosting Gemini models</td><td>The full extent and nature of the material taken</td></tr><tr><td>Copies of code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon were obtained</td><td>That model weights were stolen</td></tr><tr><td>The attacker exploited a vulnerability involving an employee credential</td><td>How the credential was obtained or abused</td></tr><tr><td>No signs of tampering, insider involvement, or access to customer, user or training data</td><td>Who the attacker is</td></tr><tr><td>No indication that other models, including unreleased next-generation ones, were accessed</td><td>Anything beyond what the company has disclosed so far</td></tr></tbody></table></div>
+        <p>The difference between code and weights matters. Weights are the numerical parameters learned during training, and they largely determine how a model behaves. Losing them would carry different consequences from losing source code, and Google has not said they were taken.</p>
+        <p>Note also what has <em>not</em> been said. Google describes a vulnerability "involving" an employee credential. It has not said the credential was stolen, phished or guessed, so we should not claim that either.</p>
+        <h2>Why AI is an attractive target</h2>
+        <p>AI systems carry a lot of value: years of research, expensive computing, proprietary code and, often, connections to sensitive business data. An attacker can go after several things:</p>
+        <ul><li><span><strong>Source code,</strong> which can show how a system works, how its security controls are built and where weaknesses may sit.</span></li><li><span><strong>Model weights and training assets,</strong> which could enable unauthorised copying or use of a model, depending on what was taken and how it is protected.</span></li><li><span><strong>Cloud infrastructure,</strong> where AI development, testing and deployment increasingly happen.</span></li><li><span><strong>Employee identities and privileged credentials,</strong> which give an attacker access that looks legitimate.</span></li><li><span><strong>Connected business data,</strong> because AI tools are often linked to documents, customer records and internal systems.</span></li></ul>
+        <p>The lesson is that AI security covers the whole ecosystem around the model, not only the model itself.</p>
+        <h2>The credential problem</h2>
+        <p>Many organisations spend heavily on firewalls and monitoring while giving less attention to who holds access and how much of it they hold. An employee credential can be exposed through phishing, password reuse, malware that steals saved logins, hijacked sessions, weak multi-factor setups, or service accounts and access keys that nobody manages.</p>
+        <p>One compromised account does not hand an attacker everything. The damage depends on how much that account was allowed to reach. Where permissions are broad and nobody reviews them, a single credential can open a lot of doors.</p>
+        <p>The controls that matter most are well known:</p>
+        <ol><li>Multi-factor authentication, using phishing-resistant methods where practical.</li><li>Privileged access management for administrator and service accounts.</li><li>Role-based access and least-privilege policies.</li><li>Regular access reviews, with unneeded access removed.</li><li>Monitoring for unusual sign-ins and large downloads.</li><li>Fast revocation of any credential that may be compromised.</li></ol>
+        <h2>Testing environments are not second-class systems</h2>
+        <p>Teams often protect production carefully and treat development and test environments as lower risk. That is a mistake. These environments can hold source code, API keys, database connection strings, configuration files, test copies of customer data, AI models and internal architecture notes.</p>
+        <p>A test environment should never be the weakest boundary in your organisation. In practice that means:</p>
+        <ul><li><span><strong>Cloud security reviews</strong> to find misconfigurations, excessive permissions and exposed resources.</span></li><li><span><strong>Secrets management,</strong> so passwords, keys and tokens are not embedded in code or configuration files.</span></li><li><span><strong>Environment separation,</strong> with development, testing and production divided by identity, network and data controls.</span></li><li><span><strong>Continuous monitoring</strong> of access logs, unusual downloads and unexpected changes to cloud resources.</span></li><li><span><strong>Data protection,</strong> with sensitive information classified, encrypted and restricted.</span></li></ul>
+        <h2>What this means for Kenya and Africa</h2>
+        <p>The lesson reaches well beyond large technology companies. Kenyan organisations are adopting AI, cloud services, mobile banking, digital payments and e-commerce quickly. Banks are exploring AI for customer service and fraud detection, SACCOs are moving member services online, and small businesses are using AI assistants for everyday work.</p>
+        <p>Each of those steps creates new exposure if it is not planned for:</p>
+        <ul><li><span><strong>Banks, SACCOs and fintechs:</strong> check what data AI tools can reach, secure API connections, control who holds privileged access, and review third-party suppliers.</span></li><li><span><strong>Government and public bodies:</strong> pair AI adoption with data governance, access controls and independent security assessments, because they hold sensitive citizen data.</span></li><li><span><strong>SMEs and technology firms:</strong> set a clear AI acceptable-use policy. Staff may paste confidential documents, financial data or customer records into AI tools without realising where that information goes.</span></li></ul>
+        <p>Adopting AI without governing it creates risks that organisations often discover only after an incident.</p>
+        <h2>Kenya's Data Protection Act, 2019</h2>
+        <p>AI security and privacy cannot be separated. Under the <a href="https://odpc.go.ke/wp-content/uploads/2024/02/TheDataProtectionAct__No24of2019.pdf" target="_blank" rel="noopener">Data Protection Act, 2019</a>, sections 41 and 42 deal with data protection by design and by default and with appropriate organisational and technical measures. Section 43 sets out how personal data breaches must be notified, including the 72-hour notification requirement to the Data Commissioner where the statutory conditions are met.</p>
+        <p>Before deploying an AI tool, an organisation should be able to say:</p>
+        <ul><li><span>What personal data the tool processes, and why.</span></li><li><span>Whether a third-party AI provider receives that data.</span></li><li><span>Where the data is stored or transferred, who can access it, and how long it is kept.</span></li><li><span>What happens when a security or privacy incident occurs.</span></li></ul>
+        <p>This is general information, not legal advice. Confirm your own obligations with counsel or the Office of the Data Protection Commissioner.</p>
+        <h2>Seven priorities for any organisation</h2>
+        <p>The Gemini incident is a good prompt to reassess your own position. These are the seven areas I would look at first:</p>
+        <ol><li><strong>Run regular cyber risk assessments.</strong> Know which systems and information would do the most damage if lost.</li><li><strong>Tighten identity and access management.</strong> Use MFA, least privilege, privileged-account monitoring and access reviews.</li><li><strong>Secure your cloud environments.</strong> Review configurations, storage permissions, API access, logging and identity controls. Hosting in the cloud does not make you secure by itself.</li><li><strong>Test for weaknesses.</strong> Authorised vulnerability assessment and penetration testing should include development and cloud environments.</li><li><strong>Build security in from the start.</strong> Include it in architecture, development, procurement and deployment.</li><li><strong>Prepare to respond.</strong> Have documented, tested procedures for detecting, containing, investigating and recovering from incidents.</li><li><strong>Train people, including executives.</strong> Staff need to understand phishing, credential protection and safe use of AI. Boards need to understand the financial, legal and reputational stakes.</li></ol>
+        <h2>Questions for the boardroom</h2>
+        <p>Security is not only the ICT department's job. A serious incident affects finances, customer confidence, intellectual property, operations, regulatory standing and reputation. Boards and executives should be able to answer these:</p>
+        <ol><li>Which AI applications and services are used across the organisation?</li><li>Are employees allowed to upload company information into external AI platforms?</li><li>Are our cloud environments adequately protected?</li><li>Do we have visibility over privileged accounts and third-party access?</li><li>Have our applications and infrastructure had independent security assessments?</li><li>Could we detect and respond to suspicious access or data exfiltration?</li><li>Do we have a tested incident response and recovery plan?</li></ol>
+        <p>Security maturity is not measured by the number of products an organisation buys. It is measured by how well it can identify, manage, detect, respond to and recover from threats.</p>
+        <h2>Who is safe?</h2>
+        <p>No one has absolute security. But the Gemini incident is a reminder that sophistication does not guarantee safety, and that the credentials, code, data and infrastructure behind AI deserve the same care as the AI itself.</p>
+        <p>The goal is not to slow innovation down. It is to make innovation trustworthy and resilient. The question is no longer whether your organisation will adopt AI. It is whether you are prepared to secure it.</p>
+        <h2>Talk to RETIS Systems</h2>
+        <p>RETIS Systems helps organisations in Kenya and across the region assess their cyber risk, test their defences, build security into software, prepare for incidents and train their people. Our work is advisory and readiness-focused: it is not a statutory audit or a certification.</p>
+        <p>To discuss your organisation, call <a href="tel:+254704293812">0704 293 812</a> or <a href="tel:+254101211398">0101 211 398</a>, email <a href="mailto:info@retistech.com">info@retistech.com</a> or <a href="/contact/#assessment">request an assessment</a>.</p>
+        <h2>Sources</h2>
+        <ol><li><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener">Google, "Unauthorized exfiltration from a testing environment"</a> (29 December 2026)</li><li><a href="https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach" target="_blank" rel="noopener">The Next Web, report on the Gemini 4 Hydrogen and Carbon code theft</a></li><li><a href="https://d18rn0p25nwr6d.cloudfront.net/CIK-0001652044/b2782fc9-ba6b-4171-a9a1-c5914fc0ba97.html" target="_blank" rel="noopener">Alphabet Inc., SEC Form 8-K (Item 1.05, Material Cybersecurity Incidents)</a></li><li><a href="https://odpc.go.ke/wp-content/uploads/2024/02/TheDataProtectionAct__No24of2019.pdf" target="_blank" rel="noopener">Kenya Data Protection Act, 2019</a></li></ol>
+        <p style="font-size:.88rem; color:var(--retis-slate);">This article is an independent analysis by Morris Mureti, for education and awareness. It does not suggest that Google customer data or model weights were compromised. Incident details reflect public disclosures at the time of publication and may change as more information emerges.</p>
+      </div>
+
+      <div class="author-card">
+        <img src="/assets/morris-mureti-headshot.jpg" alt="Morris Mureti" width="52" height="52" style="width:52px; height:52px; border-radius:50%; object-fit:cover; flex-shrink:0;">
+        <div>
+          <h4>Morris Mureti</h4>
+          <p>Founder &amp; CEO, RETIS Systems. An award-winning cybersecurity and business entrepreneurship professional, writing on cybersecurity risk, financial-sector security and secure software for Kenyan organisations.</p>
+        </div>
+      </div>
+
+      <div class="related-wrap">
+        <div class="section-head" style="max-width:100%;">
+          <span class="eyebrow purple">Related Reading</span>
+          <h2 style="font-size:1.3rem;">Continue exploring</h2>
+        </div>
+        <div class="insights-grid">
+          <article class="insight-card">
+            <span class="tag">Cloud Security</span>
+            <h3><a href="/cloud-security/">Cloud Security</a></h3>
+            <p class="snippet">Reviews of cloud configuration, identity and access.</p>
+          </article>
+          <article class="insight-card">
+            <span class="tag">Compliance</span>
+            <h3><a href="/data-protection-kenya/">Data Protection in Kenya</a></h3>
+            <p class="snippet">Practical readiness for the Data Protection Act, 2019.</p>
+          </article>
+          <article class="insight-card">
+            <span class="tag">Cyber Risk</span>
+            <h3><a href="/cyber-risk-check/">Free Cyber Risk Check</a></h3>
+            <p class="snippet">A preliminary read on where your organisation stands.</p>
+          </article></div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-min">
+      <img src="/assets/retis-logo-white.png" width="220" height="200" alt="RETIS Systems logo">
+      <span style="font-size:.85rem; color:#8A93AC;">Securing Progress, Advancing Together.</span>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 RETIS Systems. All rights reserved.</span>
+      <div class="footer-legal">
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms-of-service/">Terms of Service</a>
+        <a href="/insights/">Insights</a>
+        <a href="/kenya-cyber-risk-intelligence/">Research</a>
+        <a href="/">Back to Home</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-cta-bar" id="mobileCtaBar">
+  <a href="tel:+254704293812">📞 Call</a>
+  <a href="https://wa.me/254704293812" target="_blank" rel="noopener">💬 WhatsApp</a>
+  <a href="/contact/#assessment">Request Assessment</a>
+</div>
+
+<script>
+(function(){
+  var mobileToggle = document.getElementById('mobileToggle');
+  var drawer = document.getElementById('mobileDrawer');
+  var drawerClose = document.getElementById('drawerClose');
+  if(mobileToggle){
+    function openDrawer(){ drawer.style.transform='translateX(0)'; mobileToggle.setAttribute('aria-expanded','true'); drawerClose.focus(); document.body.style.overflow='hidden'; }
+    function closeDrawer(){ drawer.style.transform='translateX(100%)'; mobileToggle.setAttribute('aria-expanded','false'); mobileToggle.focus(); document.body.style.overflow=''; }
+    mobileToggle.addEventListener('click', openDrawer);
+    drawerClose.addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeDrawer(); });
+  }
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.faq-item');
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(i){ i.classList.remove('open'); i.querySelector('.faq-q').setAttribute('aria-expanded','false'); });
+      if(!isOpen){ item.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
+    });
+  });
+  var lastY = window.scrollY;
+  var bar = document.getElementById('mobileCtaBar');
+  if(bar){
+    window.addEventListener('scroll', function(){
+      var y = window.scrollY;
+      if(y > lastY && y > 200){ bar.classList.add('hide'); } else { bar.classList.remove('hide'); }
+      lastY = y;
+    }, {passive:true});
+  }
+  var nf = document.querySelector('.notify-form');
+  if(nf){
+    nf.addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Demo form — no backend connected yet. In production this subscribes you to report notifications.');
+    });
+  }
+  var filterPills = document.querySelectorAll('.filter-pill');
+  if(filterPills.length){
+    filterPills.forEach(function(pill){
+      pill.addEventListener('click', function(){
+        filterPills.forEach(function(p){ p.classList.remove('active'); });
+        pill.classList.add('active');
+        var cat = pill.dataset.filter;
+        document.querySelectorAll('.insight-card').forEach(function(card){
+          card.style.display = (cat === 'all' || card.dataset.category === cat) ? '' : 'none';
+        });
+      });
+    });
+  }
+})();
+</script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-XXXXXXXXXX', { anonymize_ip: true });
+function retisTrack(eventName, params){ gtag('event', eventName, params || {}); }
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('.btn-primary').forEach(function(el){ el.addEventListener('click', function(){ retisTrack('cta_click', {cta_tier:'primary', cta_label: el.textContent.trim()}); }); });
+  document.querySelectorAll('.btn-secondary').forEach(function(el){ el.addEventListener('click', function(){ retisTrack('cta_click', {cta_tier:'secondary', cta_label: el.textContent.trim()}); }); });
+  document.querySelectorAll('a[href^="tel:"]').forEach(function(el){ el.addEventListener('click', function(){ retisTrack('phone_click', {}); }); });
+  document.querySelectorAll('a[href^="https://wa.me"]').forEach(function(el){ el.addEventListener('click', function(){ retisTrack('whatsapp_click', {}); }); });
+  document.querySelectorAll('.lead-form, #leadForm').forEach(function(el){ el.addEventListener('submit', function(){ retisTrack('lead_form_submitted', {form_id: el.id || 'lead_form'}); }); });
+});
+</script>
+<script>
+(function(){
+  // RETIS_LEAD_ENDPOINT is a placeholder until the backend is deployed.
+  // Update this one constant here and re-sweep the site to push the
+  // real URL to every page at once — see the automation README.
+  var RETIS_LEAD_ENDPOINT = "https://retis-portal.vercel.app/api/submit-lead";
+
+  document.querySelectorAll('.lead-form').forEach(function(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+
+      if(!RETIS_LEAD_ENDPOINT){
+        alert('This form is not yet connected to a live backend. See the automation setup guide to finish deployment.');
+        return;
+      }
+
+      function fieldValue(suffix){
+        var el = form.querySelector('[id$="' + suffix + '"]');
+        return el ? el.value : '';
+      }
+
+      var payload = {
+        fullName: fieldValue('name'),
+        organizationName: fieldValue('org'),
+        email: fieldValue('email'),
+        phone: fieldValue('phone'),
+        industry: fieldValue('industry'),
+        organizationSize: fieldValue('size'),
+        website: fieldValue('website'),
+        primaryConcern: fieldValue('concern'),
+        serviceRequired: fieldValue('service'),
+        preferredEngagement: fieldValue('engagement'),
+        message: fieldValue('message'),
+        sourcePage: window.location.pathname
+      };
+
+      if(!payload.fullName || !payload.organizationName || !payload.email || !payload.phone){
+        alert('Please fill in your name, organisation, email and phone before submitting.');
+        return;
+      }
+
+      var submitBtn = form.querySelector('button[type="submit"]');
+      var originalText = submitBtn ? submitBtn.textContent : '';
+      if(submitBtn){ submitBtn.disabled = true; submitBtn.textContent = 'Sending...'; }
+
+      fetch(RETIS_LEAD_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+      .then(function(res){ return res.json(); })
+      .then(function(data){
+        if(data.success){
+          form.innerHTML = '<p style="padding:24px; text-align:center; color:var(--retis-navy); font-weight:600;">Thank you — we\'ve received your request and will follow up within two business days.</p>';
+        } else {
+          if(submitBtn){ submitBtn.disabled = false; submitBtn.textContent = originalText; }
+          alert('Something went wrong submitting this form. Please try again or call 0704 293 812.');
+        }
+      })
+      .catch(function(){
+        if(submitBtn){ submitBtn.disabled = false; submitBtn.textContent = originalText; }
+        alert('Could not reach the server. Please check your connection and try again, or call 0704 293 812.');
+      });
+    });
+  });
+})();
+</script>
+</body></html>
