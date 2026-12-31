@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5C0QEWB6NX"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
@@ -387,7 +388,7 @@ footer{background:var(--retis-obsidian); color:#C7CEE0; padding:64px 0 32px;}
 window.dataLayer = window.dataLayer || [];
 function gtag(){ dataLayer.push(arguments); }
 gtag('js', new Date());
-gtag('config', 'G-XXXXXXXXXX', { anonymize_ip: true });
+gtag('config', 'G-5C0QEWB6NX', { anonymize_ip: true });
 function retisTrack(eventName, params){ gtag('event', eventName, params || {}); }
 document.addEventListener('DOMContentLoaded', function(){
   document.querySelectorAll('.btn-primary').forEach(function(el){ el.addEventListener('click', function(){ retisTrack('cta_click', {cta_tier:'primary', cta_label: el.textContent.trim()}); }); });
